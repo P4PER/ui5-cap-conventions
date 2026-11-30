@@ -9,14 +9,14 @@ Structure is this plugin's concern. UI5 API-level guidance is delegated to the
 ## Install
 
 ```
-/plugin marketplace add P4PER/sap-conventions
+/plugin marketplace add P4PER/ui5-cap-conventions
 /plugin install ui5-cap-conventions
 ```
 
 To work on the plugin locally instead, point the marketplace at your clone:
 
 ```
-/plugin marketplace add ./sap-conventions
+/plugin marketplace add ./ui5-cap-conventions
 ```
 
 ## Skills
