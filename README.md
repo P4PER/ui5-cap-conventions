@@ -1,4 +1,4 @@
-# sap-conventions
+# ui5-cap-conventions
 
 A Claude Code plugin for consistent file naming, folder layout and module
 organization across UI5 and CAP/CDS projects.
@@ -10,7 +10,7 @@ Structure is this plugin's concern. UI5 API-level guidance is delegated to the
 
 ```
 /plugin marketplace add P4PER/sap-conventions
-/plugin install sap-conventions
+/plugin install ui5-cap-conventions
 ```
 
 To work on the plugin locally instead, point the marketplace at your clone:

@@ -8,16 +8,16 @@ const read = (p) => JSON.parse(readFileSync(root + p, "utf8"));
 
 test("plugin.json declares the plugin identity", () => {
     const m = read(".claude-plugin/plugin.json");
-    assert.equal(m.name, "sap-conventions");
+    assert.equal(m.name, "ui5-cap-conventions");
     assert.match(m.version, /^\d+\.\d+\.\d+$/);
     assert.ok(m.description.length > 20);
 });
 
 test("marketplace.json lists this plugin at the repo root", () => {
     const m = read(".claude-plugin/marketplace.json");
-    assert.equal(m.name, "sap-conventions");
+    assert.equal(m.name, "ui5-cap-conventions");
     assert.equal(m.plugins.length, 1);
-    assert.equal(m.plugins[0].name, "sap-conventions");
+    assert.equal(m.plugins[0].name, "ui5-cap-conventions");
     assert.equal(m.plugins[0].source, "./");
 });
 

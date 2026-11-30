@@ -20,7 +20,7 @@ try {
 
 const REMINDER = [
     "This is a UI5/CAP project. Before acting, check whether a",
-    "sap-conventions skill covers this request and invoke it:",
+    "ui5-cap-conventions skill covers this request and invoke it:",
     "",
     "- ui5-conventions - creating/renaming/moving files under webapp/",
     "- cap-conventions - CAP/CDS service, handler, db naming and layout",
