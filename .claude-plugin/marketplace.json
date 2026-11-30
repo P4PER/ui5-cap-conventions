@@ -1,5 +1,5 @@
 {
-  "name": "sap-conventions",
+  "name": "ui5-cap-conventions",
   "owner": {
     "name": "Timon Wegener"
   },
@@ -9,7 +9,7 @@
   },
   "plugins": [
     {
-      "name": "sap-conventions",
+      "name": "ui5-cap-conventions",
       "description": "Consistent file naming, folder layout and module organization for UI5 and CAP/CDS projects.",
       "source": "./",
       "category": "development"
