@@ -53,6 +53,7 @@ Single source of truth, read by all three skills:
 - [`references/duplication.md`](references/duplication.md)
 - [`references/testing.md`](references/testing.md)
 - [`references/approuter.md`](references/approuter.md)
+- [`references/comments.md`](references/comments.md)
 
 Design and plan: [`docs/`](docs/)
 

@@ -1,6 +1,6 @@
 ---
 name: cap-conventions
-description: Use when creating, renaming or moving files under srv/ or db/, adding or editing a CDS service, importing an external OData service with cds import, editing cds.requires, or touching xs-app.json or mta.yaml.
+description: Use when creating, renaming or moving files under srv/ or db/, adding or editing a CDS service, importing an external OData service with cds import, editing cds.requires, touching xs-app.json or mta.yaml, or when writing or editing comments and doc comments in CDS or TypeScript code under srv/ or db/.
 ---
 
 # CAP file and folder conventions
@@ -14,6 +14,7 @@ and CAP runtime behaviour are not this skill's concern.
 - **Any `.ts` file** — `references/typescript-layout.md`
 - **Any test** — `references/testing.md`
 - **`xs-app.json` or `mta.yaml`** — `references/approuter.md`
+- **Any comment or doc comment** — `references/comments.md`
 
 ## The rules in one screen
 
@@ -60,5 +61,5 @@ drift:
 3. the `cds.requires` key
 4. `model: "srv/external/<Alias>"`
 
-Keep the backend service id in `credentials.path` and in a header comment.
+Keep the backend service id in `credentials.path`.
 Retained metadata is `.edmx`, never `.xml`.

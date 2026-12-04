@@ -43,3 +43,39 @@ test("the audit skill does not treat every duplicate as worth extracting", () =>
     assert.match(text, /two lines up/);
     assert.match(text, /worth extracting/);
 });
+
+for (const skill of ["ui5-conventions", "cap-conventions"]) {
+    test(`${skill} points at the comments reference`, () => {
+        const text = readFileSync(root + `skills/${skill}/SKILL.md`, "utf8");
+        assert.ok(
+            text.includes("- **Any comment or doc comment** — `references/comments.md`"),
+            "missing comments bullet",
+        );
+    });
+}
+
+// The phrase is banned everywhere on purpose: a "header comment" is how Claude
+// used to be told to record the backend service id, and a licence or banner
+// header is exactly what references/comments.md rules out. A future reference
+// that needs the words must say "file banner" or similar instead.
+test("no skill or reference asks for a header comment", () => {
+    const files = [
+        ...readdirSync(root + "skills").map((d) => `skills/${d}/SKILL.md`),
+        ...readdirSync(root + "references")
+            .filter((f) => f.endsWith(".md"))
+            .map((f) => `references/${f}`),
+    ];
+    for (const file of files) {
+        const text = readFileSync(root + file, "utf8");
+        assert.doesNotMatch(text, /header\s+comment/i, `${file} mentions a header comment`);
+    }
+});
+
+for (const skill of ["ui5-conventions", "cap-conventions"]) {
+    test(`the ${skill} description covers writing comments`, () => {
+        const text = readFileSync(`${root}skills/${skill}/SKILL.md`, "utf8");
+        const fm = /^---\nname: (.+)\ndescription: (.+)\n---\n/.exec(text);
+        assert.ok(fm, "frontmatter must be name then a one-line description");
+        assert.match(fm[2], /comment/);
+    });
+}
