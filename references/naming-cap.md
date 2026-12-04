@@ -70,8 +70,7 @@ srv/external/CpiPricing.cds               service CpiPricing
 ```
 
 Not `ZAPI_SALES_ORDER_SIMULATION_SRV`, not `zchangenotifications`. The backend
-service id stays recoverable from `credentials.path`, and belongs in a header
-comment in the `.cds` file.
+service id stays recoverable from `credentials.path`.
 
 Rejected alternative: mirroring the SAP service id verbatim. It costs no rename
 after `cds import`, but hand-written REST services have no SAP id, so the folder

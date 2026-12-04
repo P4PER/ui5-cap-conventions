@@ -1,6 +1,6 @@
 ---
 name: ui5-conventions
-description: Use when creating, renaming or moving any file under a UI5 webapp/ folder - views, fragments, controllers, formatters, delegates, utils, i18n or tests - so it lands with the right name, folder and structure the first time.
+description: Use when creating, renaming or moving any file under a UI5 webapp/ folder - views, fragments, controllers, formatters, delegates, utils, i18n or tests - or when writing or editing comments and doc comments in UI5 code, so it lands with the right name, folder and structure the first time.
 ---
 
 # UI5 file and folder conventions
@@ -18,6 +18,7 @@ Read the rule that applies, then name the file:
 - **Any `.ts` file** — `references/typescript-layout.md` (size, ordering,
   `types.ts` / `constants.ts` placement)
 - **Anything under `webapp/test/`** — `references/testing.md`
+- **Any comment or doc comment** — `references/comments.md`
 
 ## The rules in one screen
 

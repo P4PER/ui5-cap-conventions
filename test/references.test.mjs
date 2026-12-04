@@ -27,6 +27,13 @@ const REQUIRED = {
         "ts-duplicate-function", "ts-parameterizable-function", "2 lines",
         "constructor",
     ],
+    "references/comments.md": [
+        "moved to another system", "investigation", "commented-out", "banner",
+        "licence", "existing language", "not rewrite", "@namespace",
+        "extends a UI5 class", "@ts-expect-error", "@ts-ignore",
+        "ui5lint-disable", "@Core.Description", "TSDoc", "<!--", "TODO",
+        "ticket numbers", "team convention", "override them", "credentials.path",
+    ],
     "references/approuter.md": [
         "router-auth-method", "router-auth-type", "router-route-order",
         "router-cache-control", "mta-name-prefix", "mta-app-id",
@@ -54,4 +61,19 @@ test("every check id emitted by the scripts is documented", () => {
     for (const id of ids) {
         assert.ok(documented.includes(id), `check id "${id}" is not documented in references/`);
     }
+});
+
+test("references/comments.md stays within 70 lines", () => {
+    const lines = read("references/comments.md").trimEnd().split("\n").length;
+    assert.ok(lines <= 70, `references/comments.md has ${lines} lines`);
+});
+
+test("references/comments.md contains no real-looking project data", () => {
+    const text = read("references/comments.md");
+    assert.doesNotMatch(text, /[\w.-]+@[\w-]+\.[a-z]{2,}\b/i);
+    assert.doesNotMatch(text, /\b(D\d{2}|TEST)\b/);
+});
+
+test("references/comments.md scopes @namespace to UI5 subclasses", () => {
+    assert.doesNotMatch(read("references/comments.md"), /every class\b(?! that extends)/);
 });
