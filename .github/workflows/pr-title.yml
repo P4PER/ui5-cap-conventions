@@ -1,0 +1,25 @@
+name: PR title
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions: {}
+
+jobs:
+  title:
+    runs-on: ubuntu-latest
+    steps:
+      # The title goes through an env var, never inline into the script, so a
+      # crafted title cannot inject shell commands.
+      - name: Check Conventional Commits format
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|docs|chore|refactor|test|ci|perf|build|revert)(\([a-z0-9-]+\))?!?: [^ ].*$'
+          # GitHub's own Revert button titles its PR 'Revert "<original title>"'.
+          revert='^Revert ".+"$'
+          if { [[ ! "$TITLE" =~ $pattern ]] && [[ ! "$TITLE" =~ $revert ]]; } || [ "${#TITLE}" -gt 72 ]; then
+            echo "::error::PR title must look like 'feat: add thing' (type: feat, fix, docs, chore, refactor, test, ci, perf, build, revert; optional scope; max 72 characters; GitHub's Revert \"...\" titles are fine). Got: $TITLE"
+            exit 1
+          fi
